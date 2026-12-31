@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BriefReady</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Brief<span>Ready</span></h1>
+  <label for="input">Paste the client request</label>
+  <textarea id="input" rows="5"></textarea>
+  <p class="note">Text is sent to Google's Gemini API. On the free tier Google may use it to improve its products. Do not paste personal or confidential details.</p>
+  <button id="sample">Try sample</button>
+  <button id="analyse">Analyse</button>
+  <p id="status" aria-live="polite"></p>
+  <div id="result" hidden>
+    <p class="card" id="original"></p>
+    <div class="grid">
+      <section class="card"><h2 class="ok">Confirmed</h2><div id="Confirmed"></div></section>
+      <section class="card"><h2 class="warn">Unclear</h2><div id="Unclear"></div></section>
+      <section class="card"><h2 class="bad">Missing</h2><div id="Missing"></div></section>
+    </div>
+  </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
