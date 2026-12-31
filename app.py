@@ -3,14 +3,14 @@ import os
 from typing import List, Literal
 
 from dotenv import load_dotenv
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, send_from_directory
 from google import genai
 from google.genai import errors as genai_errors
 from pydantic import BaseModel, Field
 
 load_dotenv()
 
-app = Flask(__name__, static_folder=".", static_url_path="")
+app = Flask(__name__, static_folder=None)
 
 VALID_LABELS = ("Confirmed", "Unclear", "Missing")
 VALID_CATEGORIES = (
@@ -195,7 +195,19 @@ def analyse_with_gemini(request_text: str) -> list[dict]:
 @app.get("/")
 def serve_index():
     """Serve the main BriefReady page."""
-    return app.send_static_file("index.html")
+    return send_from_directory(".", "index.html")
+
+
+@app.get("/style.css")
+def serve_css():
+    """Serve the stylesheet."""
+    return send_from_directory(".", "style.css")
+
+
+@app.get("/script.js")
+def serve_js():
+    """Serve the frontend script."""
+    return send_from_directory(".", "script.js")
 
 
 @app.post("/analyse")
